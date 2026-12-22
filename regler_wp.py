@@ -266,12 +266,6 @@ def main():
             T_Freigabe_max = 1
         else:
             T_Freigabe_max = 0
-
-    if RT_akt_OG > T_max_Tag_OG:
-        T_OG_MAX = 0
-
-    else:
-        T_OG_MAX = 1
     
     # Aktuelle Sperrung Absenkbetrieb
     #if T_Freigabe_min == 1:
@@ -485,7 +479,7 @@ def main():
         CLIENT.write_register(REGISTER["Betriebsart"], int(2)) # Muss auf Programmbetrieb sein, sonst wird Kühlbetrieb nicht aktiv.
 
     #Freigabe Sonderbetrieb wenn Heizgrenze erreicht, ausreichend PV-Leistung vorhanden und Freigabe vor Solar- & Temperauroptimum erreicht
-    elif (b_freigabe_normal and b_freigabe_wp and freigabe_solar and T_OG_MAX):
+    elif (b_freigabe_normal and b_freigabe_wp and freigabe_solar):
         logging.info(f"Komfortbetrieb")
         CLIENT.write_register(REGISTER["Betriebsart"], int(3))
         CLIENT.write_register(REGISTER["Komfort_HK1"], int(HK1_max*10))    
@@ -509,7 +503,7 @@ def main():
         CLIENT.write_register(REGISTER["WW_Eco"], 100)
 
    #Anlage in Bereitschaft schalten wenn Raumtemperatur EG über 21.2°C und nicht ausreichend PV Leistung vorhanden.
-    elif ((freigabe_solar == 0) and (freigabe_tarif == 0) or T_Freigabe_min): #T_Freigabe_min b_freigabe_wp == 0
+    elif (freigabe_solar == 0 or T_Freigabe_max): #T_Freigabe_min b_freigabe_wp == 0, freigabe_tarif==0
         logging.info(f"Bereitschaftsbetrieb") 
         CLIENT.write_register(REGISTER["Betriebsart"], int(1))
         CLIENT.write_register(REGISTER["WW_Eco"], 100)
