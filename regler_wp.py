@@ -338,11 +338,14 @@ def main():
             Ww_ein = 1
         else:
             Ww_ein = 0
+            CLIENT.write_register(REGISTER["Betriebsart"], int(2))
+            
     else:
         if ww_temp < (ww_soll-ww_hyst):
             Ww_ein = 1
         else:
             Ww_ein = 0
+            CLIENT.write_register(REGISTER["Betriebsart"], int(2))
        
     if now.time() > Ww_start and now.time() < Ww_stop:
         ww_time = 1
@@ -468,7 +471,8 @@ def main():
     logging.info(f"---------- Schreiben Betriebsfälle ----------")   
     
     # Freigabe Programmbetrieb für Erzeugung Warmwasser während Zeitfenster bis max. Vorlauftemperatur erreicht ist. 
-         
+
+    
     if ww_time and Ww_ein:
         logging.info(f"WW-Betrieb") 
         CLIENT.write_register(REGISTER["Betriebsart"], int(5))
